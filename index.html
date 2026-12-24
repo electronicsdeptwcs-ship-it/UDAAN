@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDAAN 2K27</title>
+<style>
+:root{--ink:#17213a;--bg:#f7f8fc;--main:#3340b5;--accent:#ffc53d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:1rem/1.6 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;padding:1rem;background:var(--ink)}
+nav a{color:#fff;text-decoration:none}
+/* IMAGE 1: put banner.jpg in the images folder */
+header{min-height:65vh;display:grid;place-content:center;text-align:center;padding:2rem;color:#fff;
+background:linear-gradient(#0007,#0007),url("images/banner.jpg") center/cover,var(--main)}
+h1{font-size:clamp(2.2rem,8vw,5rem);line-height:1.1}
+h2{margin-bottom:1rem}
+.btn{display:inline-block;margin-top:1.5rem;padding:.8rem 1.6rem;background:var(--accent);color:var(--ink);border-radius:6px;font-weight:700;text-decoration:none}
+section{max-width:1000px;margin:auto;padding:3rem 1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.25rem}
+img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#dde0f5}
+table{width:100%;border-collapse:collapse}
+td{padding:.75rem .5rem;border-bottom:1px solid #ccd}
+footer{text-align:center;padding:2rem;background:var(--ink);color:#fff}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-height:80vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-content:center;align-items:center;gap:2rem;padding:2rem max(1.25rem,calc(50% - 500px));color:#fff;background:center/cover var(--main)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:1rem}
+.tabs button{font:inherit;padding:.6rem 1.2rem;border:2px solid var(--main);border-radius:6px;background:none;color:var(--main);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--main);color:#fff}
+.btn,img{transition:transform .25s}.btn:hover,img:hover{transform:scale(1.05)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+header>*,.slide.on>*{animation:up .8s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#sponsors{text-align:center}
+#sponsors img{object-fit:contain;background:#fff;padding:1rem}
+/* BACKGROUND IMAGES: change the file names here */
+section{max-width:none;padding:3rem max(1.25rem,calc(50% - 500px));background:linear-gradient(#fffd,#fffd),var(--photo) center/cover}
+#about{--photo:url("images/about-bg.jpg")}
+#schedule{--photo:url("images/schedule-bg.jpg")}
+#gallery{--photo:url("images/gallery-bg.jpg")}
+#sponsors{--photo:url("images/sponsors-bg.jpg")}
+body{overflow-wrap:anywhere}
+.grid img{min-width:0}
+@media(max-width:600px){section{padding:2rem 1rem}nav{gap:.75rem;font-size:.9rem}.slide{min-height:0;padding:2rem 1rem}header{min-height:55vh}}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#sponsors">Sponsors</a></nav>
+
+<header>
+  <h1>UDAAN 2K27</h1>
+  <p>15 February 2027, College Auditorium</p>
+  <div><a class="btn" href="#events">Register now</a></div>
+</header>
+
+<section id="about">
+  <h2>About the event</h2>
+  <p>A day of performances, competitions and workshops. Entry is free for all students. Replace this text with your own details.</p>
+</section>
+
+<div id="events">
+  <div class="tabs" id="tabs"></div>
+  <div class="slider" id="slider"></div>
+</div>
+
+<script>
+// EDIT YOUR 4 EVENTS HERE. Paste a different Google Form link for each one.
+const events = [
+  {name:"Dance",  info:"Solo and group dance. 11:00 AM.",    form:"PASTE_FORM_LINK_1"},
+  {name:"Singing",info:"Solo and duet singing. 12:00 PM.",   form:"PASTE_FORM_LINK_2"},
+  {name:"Coding", info:"Two-hour coding contest. 1:00 PM.",  form:"PASTE_FORM_LINK_3"},
+  {name:"Sports", info:"Indoor team games. 2:00 PM.",        form:"PASTE_FORM_LINK_4"}
+];
+const slider = document.getElementById("slider"), tabs = document.getElementById("tabs");
+events.forEach((e,i) => {
+  slider.insertAdjacentHTML("beforeend", `<div class="slide" style="background-image:linear-gradient(#0008,#0008),url('images/bg${i+1}.jpg')">
+    <div><h2>${e.name}</h2><p>${e.info}</p><a class="btn" href="${e.form}" target="_blank" rel="noopener">Register for ${e.name}</a></div>
+    <img src="images/event${i+1}.jpg" alt="${e.name}"></div>`);
+  const b = document.createElement("button");
+  b.textContent = e.name;
+  b.onclick = () => slider.scrollTo({left: i * slider.clientWidth});
+  tabs.append(b);
+});
+function mark(){
+  const n = Math.round(slider.scrollLeft / slider.clientWidth);
+  [...slider.children].forEach((s,i) => s.classList.toggle("on", i===n));
+  [...tabs.children].forEach((b,i) => b.setAttribute("aria-pressed", i===n));
+}
+slider.addEventListener("scroll", mark);
+mark();
+</script>
+
+<section id="schedule">
+  <h2>Schedule</h2>
+  <table>
+    <tr><td>10:00 AM</td><td>Opening ceremony</td></tr>
+    <tr><td>11:00 AM</td><td>Competitions and workshops</td></tr>
+    <tr><td>4:00 PM</td><td>Cultural performances</td></tr>
+  </table>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="grid">
+    <img src="images/photo1.jpg" alt="Event photo 1">
+    <img src="images/photo2.jpg" alt="Event photo 2">
+    <img src="images/photo3.jpg" alt="Event photo 3">
+  </div>
+</section>
+
+<section id="sponsors">
+  <h2>Our sponsors</h2>
+  <p>Thank you for supporting Annual Fest 2027.</p>
+  <div class="grid">
+    <div><img src="images/sponsor1.png" alt="Sponsor 1 logo"><p>Sponsor 1 name</p></div>
+    <div><img src="images/sponsor2.png" alt="Sponsor 2 logo"><p>Sponsor 2 name</p></div>
+    <div><img src="images/sponsor3.png" alt="Sponsor 3 logo"><p>Sponsor 3 name</p></div>
+    <div><img src="images/sponsor4.png" alt="Sponsor 4 logo"><p>Sponsor 4 name</p></div>
+  </div>
+</section>
+
+<footer>Contact: yourname@example.com</footer>
+</body>
+</html>
