@@ -46,7 +46,75 @@ body{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<nav><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#sponsors">Sponsors</a></nav>
+<!-- INTRO SCREEN: change the text below. Tap to skip. -->
+<style>
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5rem;background:#08101f;color:#fff;cursor:pointer;animation:introOut .6s 3s forwards}
+#intro p{animation:introIn .8s both}
+#intro strong{font-size:clamp(2.4rem,11vw,6rem);line-height:1.2;color:#ffc53d;animation:introIn 1s .8s both}
+@keyframes introIn{from{opacity:0;transform:scale(.7)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" onclick="this.remove()">
+  <p>WILLINGDON COLLEGE (AUTONOMOUS) SANGLI</p>
+  <strong>UDAAN 2K27</strong>
+</div>
+<style>
+/* INTRO EFFECTS */
+#intro{justify-content:center;gap:1rem}
+#intro strong{order:-1}
+#intro{background:radial-gradient(ellipse 30% 9% at 18% 22%,#fffc,#fff0),radial-gradient(ellipse 24% 8% at 80% 32%,#fffb,#fff0),radial-gradient(ellipse 40% 11% at 30% 82%,#fffd,#fff0),radial-gradient(ellipse 35% 10% at 78% 76%,#fffc,#fff0),linear-gradient(#0b4f9c,#2b86d9 55%,#8fd0ff)}
+/* SKY ON HOME BANNER: delete the 2 lines below to bring back banner.jpg */
+header::before{background:radial-gradient(ellipse 30% 9% at 18% 22%,#fffc,#fff0),radial-gradient(ellipse 24% 8% at 80% 32%,#fffb,#fff0),radial-gradient(ellipse 40% 11% at 30% 82%,#fffd,#fff0),radial-gradient(ellipse 35% 10% at 78% 76%,#fffc,#fff0),linear-gradient(#0b4f9c,#2b86d9 55%,#8fd0ff)}
+header p,header h1{filter:drop-shadow(0 2px 6px #002a5c)}
+#intro p{text-shadow:0 2px 8px #002a5c}
+#intro strong span{text-shadow:0 3px 10px #002a5c,0 0 30px #002a5c}
+#intro p{font-size:clamp(1.1rem,3vw,1.8rem);font-weight:700}
+#intro{overflow:hidden;background:radial-gradient(circle,#14357a,#08101f 65%,#000);animation-delay:4s}
+#intro::before,#intro::after{content:"";position:absolute;width:min(85vw,32rem);aspect-ratio:1;border-radius:50%;border:2px solid #1e90ff;box-shadow:0 0 30px #1e90ff,inset 0 0 30px #1e90ff;animation:ring 2s ease-out infinite}
+#intro::after{animation-delay:1s;border-color:#ffc53d;box-shadow:0 0 30px #ffc53d}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.8);opacity:0}}
+#intro p,#intro strong{position:relative;z-index:1}
+#intro strong{animation:none;color:inherit;white-space:nowrap}
+#intro strong span{display:inline-block;color:#ffc53d;text-shadow:0 0 12px #ffc53d,0 0 40px #ff8a00;animation:fly .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fly{from{opacity:0;transform:translateY(-50vh) rotate(360deg) scale(3)}}
+#intro i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#7fc4ff;box-shadow:0 0 10px 2px #1e90ff;animation:spark 2.5s linear infinite}
+@keyframes spark{to{transform:translateY(-105vh);opacity:0}}
+</style>
+<script>
+(() => {
+  const intro = document.getElementById("intro"), title = intro.querySelector("strong");
+  title.setAttribute("aria-label", title.textContent);
+  title.innerHTML = [...title.textContent].map((c,i) =>
+    `<span style="animation-delay:${.8 + i * .12}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement("i");
+    d.style.left = Math.random() * 100 + "%";
+    d.style.animationDelay = Math.random() * 2.5 + "s";
+    intro.append(d);
+  }
+})();
+</script>
+
+<!-- INTRO VIDEO: put intro.mp4 next to index.html -->
+<style>
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;filter:brightness(.7)}
+#intro.playing video{opacity:1}
+</style>
+<script>
+(() => {
+  const intro = document.getElementById("intro"), v = document.createElement("video");
+  v.muted = true; v.autoplay = true; v.playsInline = true; v.src = "intro.mp4";
+  v.addEventListener("playing", () => {
+    intro.classList.add("playing");
+    intro.style.animation = "none";                 // stay until the video ends
+    setTimeout(() => intro.remove(), 30000);        // longest wait in milliseconds
+  }, {once:true});
+  v.addEventListener("ended", () => intro.remove());
+  intro.append(v);
+})();
+</script>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#sponsors">Sponsors</a></nav>
 
 <header>
   <h1>UDAAN 2K27</h1>
@@ -67,10 +135,10 @@ body{overflow-wrap:anywhere}
 <script>
 // EDIT YOUR 4 EVENTS HERE. Paste a different Google Form link for each one.
 const events = [
-  {name:"QUIZ",  info:"STILL TO BE EDITED", form:"PASTE_FORM_LINK_1"},
-  {name:"REEL MAKING",info:"STILL TO BE EDITED",   form:"PASTE_FORM_LINK_2"},
-  {name:"MOCK INTERVIEW", info:"STILL TO BE EDITED",  form:"PASTE_FORM_LINK_3"},
-  {name:"FREE FIRE", info:"STILL TO BE EDITED",        form:"PASTE_FORM_LINK_4"}
+  {name:"QUIZ", info:"STILL TO BE EDITED", form:"PASTE_FORM_LINK_1"},
+  {name:"REEL MAKING", info:"STILL TO BE EDITED", form:"PASTE_FORM_LINK_2"},
+  {name:"MOCK INTERVIEW", info:"STILL TO BE EDITED", form:"PASTE_FORM_LINK_3"},
+  {name:"FREE FIRE", info:"STILL TO BE EDITED", form:"PASTE_FORM_LINK_4"}
 ];
 const slider = document.getElementById("slider"), tabs = document.getElementById("tabs");
 events.forEach((e,i) => {
@@ -83,6 +151,7 @@ events.forEach((e,i) => {
   tabs.append(b);
 });
 function mark(){
+  if (!slider.clientWidth) return;
   const n = Math.round(slider.scrollLeft / slider.clientWidth);
   [...slider.children].forEach((s,i) => s.classList.toggle("on", i===n));
   [...tabs.children].forEach((b,i) => b.setAttribute("aria-pressed", i===n));
@@ -111,7 +180,7 @@ mark();
 
 <section id="sponsors">
   <h2>Our sponsors</h2>
-  <p>Thank you for supporting Annual Fest 2027.</p>
+  <p>Thank you for supporting UDAAN 2K27.</p>
   <div class="grid">
     <div><img src="images/sponsor1.png" alt="Sponsor 1 logo"><p>Sponsor 1 name</p></div>
     <div><img src="images/sponsor2.png" alt="Sponsor 2 logo"><p>Sponsor 2 name</p></div>
@@ -121,5 +190,107 @@ mark();
 </section>
 
 <footer>Contact: yourname@example.com</footer>
+<style>
+/* ===== ANIMATIONS ===== */
+header{position:relative;overflow:hidden;isolation:isolate;background:var(--main)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0007,#0007),url("images/banner.jpg") center/cover;animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.12)}}
+header h1{background:linear-gradient(100deg,#fff 40%,var(--accent) 50%,#fff 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s both,shine 5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+header p{animation-delay:.3s!important}header div{animation-delay:.6s!important}
+#count{margin-top:1rem;font-size:1.3rem;font-weight:700;color:var(--accent)}
+.slide img{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.slide .btn,header .btn{animation:glow 2s infinite}
+@keyframes glow{from{box-shadow:0 0 0 0 #ffc53dcc}to{box-shadow:0 0 0 16px #ffc53d00}}
+@keyframes glowblue{from{box-shadow:0 0 0 0 #1e90ffcc}to{box-shadow:0 0 0 16px #1e90ff00}}
+#events{position:relative}
+.arrow{position:absolute;bottom:1rem;width:3rem;height:3rem;border:0;border-radius:50%;background:var(--accent);font-size:1.6rem;cursor:pointer}
+.grid>*{transition:opacity .7s,translate .7s,transform .3s,box-shadow .3s}
+.grid>.hide{opacity:0;translate:0 40px}
+#gallery img{cursor:zoom-in}
+#gallery img:hover{transform:scale(1.06) rotate(-2deg);box-shadow:0 12px 30px #0006}
+#sponsors .grid>div:hover{transform:translateY(-10px)}
+#sponsors .grid>div:hover img{box-shadow:0 0 28px #1e90ff}
+#sponsors .grid img,#gallery img{animation:glowblue 2s infinite}
+#sponsors .grid>div:hover img{animation:none}
+.slide img{animation:float 4s ease-in-out infinite,glowblue 2s infinite}
+.slide.on img{animation:up .8s both,glowblue 2s .8s infinite}
+dialog{margin:auto;border:0;padding:0;background:none;max-width:95vw;max-height:95vh;cursor:zoom-out}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-width:95vw;max-height:90vh;width:auto;aspect-ratio:auto}
+</style>
+<dialog id="zoomBox"><img alt=""></dialog>
+<script>
+// COUNTDOWN: type your date and start time, e.g. "2027-02-15T10:00". Empty = hidden.
+const EVENT_DATE = "";
+if (EVENT_DATE) {
+  const c = document.createElement("p"); c.id = "count";
+  document.querySelector("header p").after(c);
+  const tick = () => {
+    const m = Math.floor((new Date(EVENT_DATE) - Date.now()) / 60000);
+    c.textContent = m > 0 ? `${Math.floor(m/1440)} days ${Math.floor(m/60)%24} hours ${m%60} minutes to go` : "UDAAN has begun!";
+  };
+  tick(); setInterval(tick, 10000);
+}
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const box = document.getElementById("events");
+const go = step => {
+  const n = (Math.round(slider.scrollLeft / slider.clientWidth) + step + events.length) % events.length;
+  slider.scrollTo({left: n * slider.clientWidth});
+};
+[["\u2039",-1,"left","Previous event"],["\u203a",1,"right","Next event"]].forEach(([t,step,side,label]) => {
+  const b = document.createElement("button");
+  b.className = "arrow"; b.textContent = t; b.style[side] = "1rem"; b.ariaLabel = label;
+  b.onclick = () => go(step); box.append(b);
+});
+let busy = false;
+["pointerenter","pointerdown","focusin"].forEach(n => box.addEventListener(n, () => busy = true));
+["pointerleave","pointerup","pointercancel","focusout"].forEach(n => box.addEventListener(n, () => busy = false));
+if (!calm) setInterval(() => { if (!busy && !box.hidden) go(1); }, 4500);   // slide speed in milliseconds
+
+const seen = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.remove("hide"); seen.unobserve(x.target); }
+}));
+document.querySelectorAll(".grid>*").forEach((el,i) => {
+  el.classList.add("hide"); el.style.transitionDelay = (i % 4) * .1 + "s"; seen.observe(el);
+});
+const zoomBox = document.getElementById("zoomBox");
+document.querySelectorAll("#gallery img").forEach(img => img.onclick = () => {
+  zoomBox.firstElementChild.src = img.src; zoomBox.showModal();
+});
+zoomBox.onclick = () => zoomBox.close();
+</script>
+<style>
+/* ===== ONE PAGE AT A TIME ===== */
+[hidden]{display:none!important}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+nav{position:sticky;top:0;z-index:5}
+nav a.now{color:var(--accent);font-weight:700}
+header,section,#events{flex:1 0 auto}
+section{margin:0;width:100%}
+#events{display:flex;flex-direction:column}
+.slider{flex:1}
+</style>
+<script>
+const pages = ["home","about","schedule","gallery","events","sponsors"];
+const phone = matchMedia("(max-width: 800px)");
+const part = p => p === "home" ? document.querySelector("header") : document.getElementById(p);
+function showPage(){
+  let id = location.hash.slice(1);
+  if (!pages.includes(id)) id = "home";
+  pages.forEach(p => part(p).hidden = !phone.matches && p !== id);   // phones show everything
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("now", a.hash === "#" + id));
+  const top = phone.matches && id !== "home" ? part(id).getBoundingClientRect().top + scrollY - document.querySelector("nav").offsetHeight : 0;
+  window.scrollTo({top, behavior: phone.matches ? "smooth" : "instant"});
+  mark();
+}
+window.addEventListener("hashchange", showPage);
+phone.addEventListener("change", showPage);
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+  if (a.hash === location.hash) showPage();   // tapping the same item again
+}));
+showPage();
+</script>
 </body>
 </html>
